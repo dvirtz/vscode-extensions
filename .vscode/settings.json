@@ -5,7 +5,7 @@
       "extensions": ["ts"],
       "parameters": [
         "--import", "tsx", 
-        "--import", "${workspaceFolder}/test/unit/automocks.ts"
+        "--import", "${workspaceFolder}/test/automocks.ts"
       ]
     }
   ]

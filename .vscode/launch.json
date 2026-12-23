@@ -5,25 +5,57 @@
       "name": "Launch Extension",
       "type": "extensionHost",
       "request": "launch",
-      "args": ["--extensionDevelopmentPath=${workspaceFolder}"],
-      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/extensions/${input:extension}"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/extensions/${input:extension}/dist/**/*.js"
+      ],
       "preLaunchTask": "npm: build"
     },
     {
       "name": "Extension Tests",
       "type": "extensionHost",
       "request": "launch",
-      "args": ["${workspaceFolder}/test/workspace", "--extensionDevelopmentPath=${workspaceFolder}", "--extensionTestsPath=${workspaceFolder}/dist/test/integration/runTests.js", "--disable-extensions"],
-      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
+      "args": [
+        "${workspaceFolder}/extensions/${input:extension}/test/workspace",
+        "--extensionDevelopmentPath=${workspaceFolder}/extensions/${input:extension}",
+        "--extensionTestsPath=${workspaceFolder}/extensions/${input:extension}/dist/test/integration/runTests.js",
+        "--disable-extensions"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/extensions/${input:extension}/dist/**/*.js"
+      ],
       "preLaunchTask": "npm: build"
     },
     {
       "name": "Unit Tests",
       "type": "node",
       "request": "launch",
-      "runtimeArgs": ["--import", "tsx", "--import", "./test/unit/automocks.ts", "--test"],
-      "args": ["${file}"],
-      "skipFiles": ["<node_internals>/**"]
+      "runtimeArgs": [
+        "--import",
+        "tsx",
+        "--import",
+        "${workspaceFolder}/test/automocks.ts",
+        "--test"
+      ],
+      "args": [
+        "${file}"
+      ],
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    }
+  ],
+  "inputs": [
+    {
+      "id": "extension",
+      "type": "command",
+      "command": "shellCommand.execute",
+      "args": {
+        "command": "echo ${taskId:extension}",
+        "useSingleResult": true
+      }
     }
   ]
 }

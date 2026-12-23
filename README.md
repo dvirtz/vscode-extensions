@@ -1,54 +1,23 @@
-[![Main](https://github.com/dvirtz/devcontainer-ssh-terminal/workflows/Main/badge.svg)](https://github.com/dvirtz/devcontainer-ssh-terminal/actions?query=workflow%3AMain) [![Visual Studio Marketplace Version](https://badgen.net/vs-marketplace/v/dvirtz.devcontainer-ssh-terminal)](https://marketplace.visualstudio.com/items?itemName=dvirtz.devcontainer-ssh-terminal) [![Open VSX Version](https://badgen.net/open-vsx/version/dvirtz/devcontainer-ssh-terminal?label=Open%20VSX)](https://open-vsx.org/extension/dvirtz/devcontainer-ssh-terminal)
+# VS Code Extensions
 
-# Devcontainer SSH Terminal
+This repository contains independently versioned VS Code extensions.
 
-Open a terminal on a devcontainer’s SSH host.
-
-## Usage
-
-Requires desktop VS Code 1.91.1+, local OpenSSH, and a trusted container workspace on a POSIX SSH host.
-
-1. Install Devcontainer SSH Terminal from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=dvirtz.devcontainer-ssh-terminal) or [Open VSX](https://open-vsx.org/extension/dvirtz/devcontainer-ssh-terminal) in your **local** VS Code instance.
-2. Open a container through **Remote-SSH**, or using a **Docker SSH endpoint or context**.
-3. Run **Dev Containers: Open SSH Host Terminal** from the Command Palette.
-
-Each invocation opens a new terminal. It starts in the original host project directory when known, otherwise your SSH home directory. SSH uses your existing local keys, agent, and configuration, including **Remote.SSH: Path** and **Config File** settings.
-
-The command is hidden and unregistered in local workspaces. There are no extension-specific settings or default keybindings.
-
-## Limitations
-
-- Local containers without an SSH host, Docker TCP endpoints, nested remote connections, and Windows SSH hosts are unsupported.
-- Docker contexts require a local Docker CLI; **Dev Containers: Docker Path** and **Docker Args** are honored.
-- Host detection relies on internal Dev Containers metadata, which may change between versions.
-
-If a connection fails, check that the host works with your local SSH client or that the recorded Docker context exists locally. SSH authentication prompts and errors appear in the terminal.
+- [Devcontainer SSH Terminal](extensions/devcontainer-ssh-terminal/README.md)
 
 ## Development
 
-Use Node.js 22.14+ in the 22.x line, or the included development container.
+Use Node.js 22.14+ or the included development container. From the repository root, run `npm ci`, then `npm run build`, `npm run lint`, `npm run spellcheck`, `npm test`, or `npm run package`. Each command runs across extension workspaces. To target one extension, use `npm run <command> --workspace devcontainer-ssh-terminal`.
 
-```sh
-npm ci
-npm run build
-npm run lint
-npm run spellcheck
-npm test
-npm run package
-```
+To select the extension used by the VS Code debug configurations, run the **Configure active extension** task. This uses the recommended Tasks Shell Input extension. Unit tests use the shared `test/automocks.ts` loader and each extension supplies its own VS Code mock at `test/unit/mocks/vscode.ts`.
 
-To try a local build, install the generated VSIX **locally** using **Extensions: Install from VSIX...**.
+The repository has one source license, `LICENSE.txt`. Packaging copies it into the extension directory as an ignored generated file.
 
-On headless Linux, run tests with `xvfb-run -a npm test`. Set `VSCODE_VERSION=stable` to test current stable instead of the minimum supported version. Automated tests cover parsing and terminal creation; real SSH/container workflows need manual validation.
+On headless Linux, run integration tests with `xvfb-run -a npm test`. Set `VSCODE_VERSION=stable` to test the current VS Code version. VSIX files are created in each extension's directory.
 
 ## Releases
 
-Use conventional commits. CI validates pull requests and packages a VSIX. Successful `main` pushes publish through semantic-release to the Visual Studio Marketplace and Open VSX when all three repository secrets are configured:
+Each extension is released independently using conventional commits and semantic-release-monorepo. Commits must touch files under an extension's directory to be considered for its release; changes to shared tooling alone do not release extensions. Add new extensions as npm workspaces under `extensions/`, with their own package metadata and scripts. They can extend the shared release configuration and semantic-release-monorepo in a local `.releaserc.yml` and can extend `tsconfig.base.json`.
 
-- `RELEASE_PAT`: GitHub token for release commits, tags, and releases.
-- `VSCE_PAT`: Visual Studio Marketplace publishing token.
-- `OVSX_PAT`: Open VSX publishing token with access to the `dvirtz` namespace. Follow the [Open VSX publishing setup](https://github.com/eclipse-openvsx/openvsx/wiki/Publishing-Extensions) to configure your publisher account and create a token.
+Pushes to `main` publish stable releases to the Visual Studio Marketplace and Open VSX. Pull request builds upload packaged VSIX files as workflow artifacts for testing.
 
-If any secret is missing, the release job fails with the missing secret's name. The build job still provides a `vscode-package` artifact, available under **Artifacts** on the workflow run's summary page. Semantic-release generates `CHANGELOG.md`; do not edit it manually.
-
-[MIT license](LICENSE.txt).
+Releases require `RELEASE_PAT` (GitHub), `VSCE_PAT` (Visual Studio Marketplace), and `OVSX_PAT` (Open VSX). Each extension owns its changelog; do not edit generated changelogs manually.

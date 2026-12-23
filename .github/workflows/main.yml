@@ -42,7 +42,7 @@ jobs:
         if: matrix.os == 'ubuntu-latest' && matrix.vscode == 'stable'
         with:
           name: vscode-package
-          path: '*.vsix'
+          path: 'extensions/**/*.vsix'
           if-no-files-found: error
 
   release:
