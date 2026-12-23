@@ -3,7 +3,7 @@ name: Main
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, beta]
 
 permissions:
   contents: read
@@ -42,11 +42,11 @@ jobs:
         if: matrix.os == 'ubuntu-latest' && matrix.vscode == 'stable'
         with:
           name: vscode-package
-          path: '*.vsix'
+          path: 'extensions/**/*.vsix'
           if-no-files-found: error
 
   release:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/beta')
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -56,14 +56,19 @@ jobs:
     env:
       HUSKY: '0'
       GH_TOKEN: ${{ secrets.RELEASE_PAT }}
-      VSCE_PAT: ${{ secrets.VSCE_PAT }}
-      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+      VSCE_PAT: ${{ github.ref == 'refs/heads/main' && secrets.VSCE_PAT || '' }}
+      OVSX_PAT: ${{ github.ref == 'refs/heads/main' && secrets.OVSX_PAT || '' }}
+      VSCE_PRE_RELEASE: ${{ github.ref == 'refs/heads/beta' }}
     steps:
       - name: Check release credentials
         shell: bash
         run: |
           missing=0
-          for variable in GH_TOKEN VSCE_PAT OVSX_PAT; do
+          variables=(GH_TOKEN)
+          if [[ "$GITHUB_REF" == refs/heads/main ]]; then
+            variables+=(VSCE_PAT OVSX_PAT)
+          fi
+          for variable in "${variables[@]}"; do
             if [[ -z "${!variable}" ]]; then
               secret_name="$variable"
               if [[ "$variable" == GH_TOKEN ]]; then
