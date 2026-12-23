@@ -5,3 +5,5 @@ dist/
 .env
 .devcontainer/.env
 .secrets
+
+extensions/*/LICENSE.txt

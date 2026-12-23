@@ -27,5 +27,24 @@
       "group": "test",
       "problemMatcher": []
     },
+    {
+      "label": "Configure active extension",
+      "type": "shell",
+      "command": "echo ${input:configure-extension}",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "configure-extension",
+      "type": "command",
+      "command": "shellCommand.execute",
+      "args": {
+        "command": "node -p \"require('fs').readdirSync('extensions',{withFileTypes:true}).filter(d=>d.isDirectory()&&require('fs').existsSync('extensions/'+d.name+'/package.json')).map(d=>d.name).sort().join('\\n')\"",
+        "rememberPrevious": true,
+        "taskId": "extension",
+        "useSingleResult": true
+      }
+    }
   ]
 }
