@@ -20,4 +20,4 @@ Each extension is released independently using conventional commits and semantic
 
 Pushes to `main` publish stable releases to the Visual Studio Marketplace and Open VSX. Pull request builds upload packaged VSIX files as workflow artifacts for testing.
 
-Releases require `RELEASE_PAT` (GitHub), `VSCE_PAT` (Visual Studio Marketplace), and `OVSX_PAT` (Open VSX). Each extension owns its changelog; do not edit generated changelogs manually.
+Install the release GitHub App on this repository. Set the Actions variable `SEMANTIC_RELEASE_APP_ID` to the app's Client ID and the Actions secret `SEMANTIC_RELEASE_APP_PRIVATE_KEY` to the full contents of its downloaded PEM file, including the header and footer. Publishing also requires the Actions secrets `VSCE_PAT` for Visual Studio Marketplace and `OVSX_PAT` for Open VSX. Each extension owns its changelog; do not edit generated changelogs manually.
