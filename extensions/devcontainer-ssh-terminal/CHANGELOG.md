@@ -1,3 +1,9 @@
+## [devcontainer-ssh-terminal-v1.2.0](https://github.com/dvirtz/vscode-extensions/compare/devcontainer-ssh-terminal-v1.1.0...devcontainer-ssh-terminal-v1.2.0) (2026-12-24)
+
+### Features
+
+* convert extensions to independently released monorepo ([3eb9cf1](https://github.com/dvirtz/vscode-extensions/commit/3eb9cf1fcab3f973b9387c098c0f48132af8be92))
+
 ## [devcontainer-ssh-terminal-v1.2.0-beta.1](https://github.com/dvirtz/vscode-extensions/compare/devcontainer-ssh-terminal-v1.1.0...devcontainer-ssh-terminal-v1.2.0-beta.1) (2026-12-23)
 
 ### Features
