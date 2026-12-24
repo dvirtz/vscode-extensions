@@ -55,25 +55,12 @@ jobs:
       pull-requests: write
     env:
       HUSKY: '0'
-      GH_TOKEN: ${{ secrets.RELEASE_PAT }}
-      VSCE_PAT: ${{ secrets.VSCE_PAT }}
-      OVSX_PAT: ${{ secrets.OVSX_PAT }}
     steps:
-      - name: Check release credentials
-        shell: bash
-        run: |
-          missing=0
-          for variable in GH_TOKEN VSCE_PAT OVSX_PAT; do
-            if [[ -z "${!variable}" ]]; then
-              secret_name="$variable"
-              if [[ "$variable" == GH_TOKEN ]]; then
-                secret_name=RELEASE_PAT
-              fi
-              echo "::error::Missing repository secret: $secret_name"
-              missing=1
-            fi
-          done
-          exit "$missing"
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          client-id: ${{ vars.SEMANTIC_RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_PAT }}
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
@@ -85,3 +72,7 @@ jobs:
       - run: npm ci
       - name: Release
         run: npm run release
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
